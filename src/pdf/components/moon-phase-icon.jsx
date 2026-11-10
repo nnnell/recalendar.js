@@ -29,6 +29,14 @@ class MoonPhaseIcon extends React.PureComponent {
       </>,
     }
 
+    // const formattedPhase = (this.props.phase).toLowerCase()
+    // const selectedPhase = Object.entries(phases).reduce((acc, current) => {
+    //   if (formattedPhase.match(current[0])) {
+    //     return current[1]
+    //   }
+    //   return acc
+    // }, '')
+
     return (
       <Svg viewBox="0 0 16 16" style={{ width: 8, height: 8 }}>
         {phases[this.props.phase]}

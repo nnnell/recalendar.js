@@ -4,7 +4,12 @@ import PropTypes from 'prop-types';
 import React from 'react';
 
 import { getPageSizeInPoints } from '~/lib/device-utils';
-import { findByDate, DATE_FORMAT as SPECIAL_DATES_DATE_FORMAT } from '~/lib/special-dates-utils';
+import {
+  findByDate,
+  DATE_FORMAT as SPECIAL_DATES_DATE_FORMAT,
+  getMoonPhase,
+  MOON_PHASE_TYPE,
+} from '~/lib/special-dates-utils';
 import Header from '~/pdf/components/header';
 import Itinerary from '~/pdf/components/itinerary';
 import MiniCalendar from '~/pdf/components/mini-calendar';
@@ -33,7 +38,14 @@ class DayPage extends React.Component {
     const itemsByPage = splitItemsByPages(items);
 
     const specialDateKey = this.props.date.format(SPECIAL_DATES_DATE_FORMAT);
-    const specialItems = this.props.config.specialDates.filter(findByDate(specialDateKey));
+    const specialItems = this.props.config.specialDates
+      .filter(item => item.type !== MOON_PHASE_TYPE)
+      .filter(findByDate(specialDateKey));
+    const moonPhaseEvent = this.props.config.specialDates
+      .filter(item => item.type === MOON_PHASE_TYPE)
+      .filter(findByDate(specialDateKey));
+    const moonPhase = moonPhaseEvent.length ? getMoonPhase(moonPhaseEvent[0].value) : []
+
     return (
       <>
         <Page id={dayPageLink(date, config)} size={getPageSizeInPoints(config)}>
@@ -48,6 +60,7 @@ class DayPage extends React.Component {
               nextLink={nextDayPageLink(date, config)}
               calendar={<MiniCalendar date={date} config={config} />}
               specialItems={specialItems}
+              moonPhase={moonPhase}
             />
             <View style={this.styles.content}>
               <Itinerary date={date} items={itemsByPage[0]} config={config} />

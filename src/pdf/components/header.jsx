@@ -46,7 +46,6 @@ class Header extends React.PureComponent {
       subtitleWrapper: {
         flex: '0 0 auto',
         flexDirection: 'row',
-        alignItems: 'center',
         paddingRight: 5,
         textTransform: 'uppercase',
         letterSpacing: '0.4',
@@ -197,10 +196,12 @@ class Header extends React.PureComponent {
             {this.renderArrow(nextLink, '›')}
           </View>
           <View style={this.styles.dateInfo}>
-            <View style={ this.styles.subtitleWrapper }>
+            <View style={this.styles.subtitleWrapper}>
               <Text style={this.styles.subtitle}>{subtitle}</Text>
               <View style={this.styles.moonPhase}>
-                <MoonPhaseIcon phase={moonPhase} />
+                {moonPhase && (
+                  <MoonPhaseIcon phase={moonPhase} />
+                )}
               </View>
             </View>
             {this.renderSpecialItems()}
@@ -233,6 +234,7 @@ Header.propTypes = {
   titleAlign: PropTypes.string,
   previousLink: PropTypes.string.isRequired,
   nextLink: PropTypes.string.isRequired,
+	moonPhase: PropTypes.string,
 };
 
 export default Header;

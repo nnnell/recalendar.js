@@ -9,10 +9,11 @@ import {
   DEFAULT_LINE_HEIGHT_PIXELS,
   DEFAULT_LINE_OPACITY,
   LINED,
+  DOT_GRID,
   normalizeLineStyle,
 } from '~/lib/line-styles';
 import { SIDEBAR_LEFT, SIDEBAR_RIGHT } from '~/lib/sidebar-utils';
-import { EVENT_DAY_TYPE, HOLIDAY_DAY_TYPE } from '~/lib/special-dates-utils';
+import { EVENT_DAY_TYPE, HOLIDAY_DAY_TYPE, MOON_PHASE_TYPE } from '~/lib/special-dates-utils';
 import { ALEGREYA_SANS, LATO } from '~/pdf/lib/fonts';
 
 const CONFIG_FIELDS = [
@@ -75,7 +76,7 @@ class PdfConfig {
     this.sidebarOffset = 32;
     this.monthCount = 12;
     this.fontFamily = ALEGREYA_SANS;
-    this.isYearNotesEnabled = true;
+    this.isYearNotesEnabled = false;
     this.yearNotesItinerary = [
       // {
         // type: ITINERARY_LINES,
@@ -102,10 +103,10 @@ class PdfConfig {
       //   type: ITINERARY_ITEM,
       //   value: t('month.notes', { ns: 'config' }),
       // },
-      // {
-      //   type: ITINERARY_LINES,
-      //   value: 50,
-      // },
+      {
+        type: ITINERARY_LINES,
+        value: 28,
+      },
     ];
     this.isWeekOverviewEnabled = true;
     this.todos = [
@@ -118,14 +119,14 @@ class PdfConfig {
       const itinerary = {
         dayOfWeek,
         items: [
-          // { type: ITINERARY_LINES, value: 50 }
+          { type: ITINERARY_LINES, value: 28 }
         ],
         isEnabled: true,
       };
       dayOfWeek = ++dayOfWeek % 7;
       return itinerary;
     });
-    this.isWeekRetrospectiveEnabled = true;
+    this.isWeekRetrospectiveEnabled = false;
     this.weekRetrospectiveItinerary = [
       // {
       //   type: ITINERARY_LINES,
@@ -137,16 +138,21 @@ class PdfConfig {
     this.dpi = dpi;
     this.pageSize = pageSize;
     this.specialDates = [
-      // {
-      //   date: '01-02',
-      //   value: 'alskdjbhwekf ashjdgf sg dfjkshdjkfh ashjdfjkasldkf klsefgas jkdhfjkhasdlfalskdjf',
-      //   type: EVENT_DAY_TYPE,
-      // },
-      // {
-      //   date: '01-02',
-      //   value: 'Wow a real holiday',
-      //   type: HOLIDAY_DAY_TYPE,
-      // },
+      {
+        date: '01-02',
+        value: 'alskdjbhwekf ashjdgf sg dfjkshdjkfh ashjdfjkasldkf klsefgas jkdhfjkhasdlfalskdjf',
+        type: EVENT_DAY_TYPE,
+      },
+      {
+        date: '01-02',
+        value: 'Wow a real holiday',
+        type: HOLIDAY_DAY_TYPE,
+      },
+      {
+        date: '01-02',
+        value: 'full moon',
+        type: MOON_PHASE_TYPE,
+      },
       // {
       //   date: '01-01',
       //   value: t('special-dates.example2', { ns: 'config' }),
@@ -173,8 +179,10 @@ class PdfConfig {
       //   type: EVENT_DAY_TYPE,
       // },
     ];
-    this.lineStyle = LINED;
-    this.lineHeightPixels = DEFAULT_LINE_HEIGHT_PIXELS;
+    // this.lineStyle = LINED;
+    this.lineStyle = DOT_GRID;
+    // this.lineHeightPixels = DEFAULT_LINE_HEIGHT_PIXELS;
+    this.lineHeightPixels = 16;
     this.lineSpacingPixels = AUTOMATIC_SPACING;
     this.lineOpacity = DEFAULT_LINE_OPACITY;
 
